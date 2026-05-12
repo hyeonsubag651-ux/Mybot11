@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지옥행 차트</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background: #0b0e11; color: white; overflow: hidden; }
+        .header { padding: 15px; border-bottom: 1px solid #2b2f36; display: flex; justify-content: space-between; align-items: center; }
+        .container { padding: 15px; }
+        
+        .stock-card { background: #1e2329; border-radius: 12px; padding: 20px; margin-bottom: 15px; border-left: 5px solid #f6465d; }
+        .name { font-size: 0.9rem; color: #848e9c; }
+        .price { font-size: 2rem; font-weight: bold; margin: 10px 0; color: #f6465d; }
+        .change { color: #f6465d; font-size: 1.1rem; }
+
+        /* 폭락 애니메이션 */
+        @keyframes crash {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        .mars-icon { font-size: 0.8rem; color: #848e9c; }
+        
+        .elon-msg { font-style: italic; color: #ffeb3b; font-size: 0.85rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span style="font-weight: bold;">실시간 지옥행 시세</span>
+    <span style="color: #f6465d; font-size: 0.8rem;">● LIVE</span>
+</div>
+
+<div class="container">
+    <div class="stock-card">
+        <div class="name">TESLA (TSLA) <span class="mars-icon">🚀 -> 🕳️</span></div>
+        <div class="price" id="teslaPrice">$185.20</div>
+        <div class="change" id="teslaChange">-12.45% ▼</div>
+        <div class="elon-msg">"지하 땅바닥 갈끄니까아~"</div>
+    </div>
+
+    <div class="stock-card">
+        <div class="name">BITCOIN (BTC)</div>
+        <div class="price" id="btcPrice">₩85,240,000</div>
+        <div class="change" id="btcChange">-8.12% ▼</div>
+        <div class="elon-msg">"도지코인도 같이 갈끄니까아~"</div>
+    </div>
+</div>
+
+<script>
+    function crashUpdate() {
+        // 테슬라 폭락
+        let tPrice = parseFloat(document.getElementById('teslaPrice').innerText.replace('$', ''));
+        tPrice -= (Math.random() * 5); // 무섭게 떨어짐
+        document.getElementById('teslaPrice').innerText = "$" + tPrice.toFixed(2);
+        
+        let tChange = parseFloat(document.getElementById('teslaChange').innerText.replace('% ▼', ''));
+        tChange -= Math.random();
+        document.getElementById('teslaChange').innerText = tChange.toFixed(2) + "% ▼";
+
+        // 비트코인 폭락
+        let bPrice = parseInt(document.getElementById('btcPrice').innerText.replace('₩', '').replace(/,/g, ''));
+        bPrice -= Math.floor(Math.random() * 500000);
+        document.getElementById('btcPrice').innerText = "₩" + bPrice.toLocaleString();
+        
+        let bChange = parseFloat(document.getElementById('btcChange').innerText.replace('% ▼', ''));
+        bChange -= Math.random();
+        document.getElementById('btcChange').innerText = bChange.toFixed(2) + "% ▼";
+    }
+
+    // 0.5초마다 폭락 갱신
+    setInterval(crashUpdate, 500);
+</script>
+
+</body>
+</html>
+
